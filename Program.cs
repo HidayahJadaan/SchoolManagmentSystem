@@ -21,6 +21,7 @@ builder.Services.AddDbContext<ApplicationDbContext>(
 
 // Repository
 builder.Services.AddScoped<IStudentRepository, StudentRepository>();
+builder.Services.AddScoped<IDepartmentRepository, DepartmentRepository>();
 
 // Controllers
 builder.Services.AddControllers();
