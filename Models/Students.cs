@@ -19,5 +19,6 @@ namespace SchoolManagmentSystem.Models
 
         public DateTime? DOB { get; set; }
 
+
     }
 }
