@@ -18,11 +18,10 @@ namespace SchoolManagmentSystem.Controllers
 
         //================================
 
-        [HttpGet("GetAllStudents")]
-        public IActionResult GetAllStudents()
+        [HttpGet]
+        public IActionResult GetAllStudents(string? search = null, string? city = null, string sortBy = "id", int page = 1, int pageSize = 10)
         {
-            var students = _studentsRepo.GetAllStudents();
-            return Ok(students);
+            return Ok(_studentsRepo.GetAllStudents(search, city, sortBy, page, pageSize));
         }
         //=======================================
         [HttpPost("AddStudent")]
@@ -32,9 +31,21 @@ namespace SchoolManagmentSystem.Controllers
             return Ok(result);
         }
 
-//===============================
+        //===============================
+        [HttpPut("UpdateStudent")]
+        public IActionResult UpdateStudent([FromBody] StudentDTOUpdate student)
+        {
+            var result = _studentsRepo.UpdateStudent(student);
+            return Ok(result);
+        }
 
-
+        //====================================
+        [HttpDelete("DeleteStudent/{studentId}")]
+        public IActionResult DeleteStudent(int studentId)
+        {
+            var result = _studentsRepo.DeleteStudent(studentId);
+            return Ok(result);
+        }
 
     }
 }

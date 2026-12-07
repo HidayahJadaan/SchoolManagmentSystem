@@ -5,8 +5,9 @@ namespace SchoolManagmentSystem.Repositries
 {
     public interface IStudentRepository
     {
-        List<Students> GetAllStudents();
+       object GetAllStudents(string? search, string? city, string sortBy, int page, int pageSize);
         string AddStudent(StudentDTO student);
-
+        string UpdateStudent(StudentDTOUpdate student);
+        string DeleteStudent(int studentId);
     }
 }
