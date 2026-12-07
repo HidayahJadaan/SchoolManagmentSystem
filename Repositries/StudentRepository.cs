@@ -31,6 +31,11 @@ namespace SchoolManagmentSystem.Repositries
             return new { totalItems, page, pageSize, items };
         }
         //======================
+        public Students? GetStudentById(int id)
+        {
+            return _context.Students.FirstOrDefault(s => s.Id == id);
+        }
+        //=================================
         public string AddStudent(StudentDTO student) {
 
             _context.Students.Add(new Students
