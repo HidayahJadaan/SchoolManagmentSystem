@@ -22,6 +22,26 @@ namespace SchoolManagmentSystem.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("SchoolManagmentSystem.Models.Classroom", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("Capacity")
+                        .HasColumnType("int");
+
+                    b.Property<string>("RoomNumber")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Clsrooms");
+                });
+
             modelBuilder.Entity("SchoolManagmentSystem.Models.Course", b =>
                 {
                     b.Property<int>("Id")
@@ -56,6 +76,29 @@ namespace SchoolManagmentSystem.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Departments");
+                });
+
+            modelBuilder.Entity("SchoolManagmentSystem.Models.StudentProfile", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Address")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("StudentId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("StudentId")
+                        .IsUnique();
+
+                    b.ToTable("StudentProfiles");
                 });
 
             modelBuilder.Entity("SchoolManagmentSystem.Models.Students", b =>
@@ -108,14 +151,22 @@ namespace SchoolManagmentSystem.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int?>("DepartmentsId")
+                    b.Property<int>("DepartmentId")
                         .HasColumnType("int");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("DepartmentsId");
+                    b.HasIndex("DepartmentId");
 
-                    b.ToTable("Teacher");
+                    b.ToTable("Teachers");
                 });
 
             modelBuilder.Entity("SchoolManagmentSystem.Models.User", b =>
@@ -156,11 +207,26 @@ namespace SchoolManagmentSystem.Migrations
                         .HasForeignKey("DepartmentsId");
                 });
 
+            modelBuilder.Entity("SchoolManagmentSystem.Models.StudentProfile", b =>
+                {
+                    b.HasOne("SchoolManagmentSystem.Models.Students", "Student")
+                        .WithOne("Profile")
+                        .HasForeignKey("SchoolManagmentSystem.Models.StudentProfile", "StudentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Student");
+                });
+
             modelBuilder.Entity("SchoolManagmentSystem.Models.Teacher", b =>
                 {
-                    b.HasOne("SchoolManagmentSystem.Models.Departments", null)
+                    b.HasOne("SchoolManagmentSystem.Models.Departments", "Department")
                         .WithMany("Teachers")
-                        .HasForeignKey("DepartmentsId");
+                        .HasForeignKey("DepartmentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Department");
                 });
 
             modelBuilder.Entity("SchoolManagmentSystem.Models.Departments", b =>
@@ -168,6 +234,11 @@ namespace SchoolManagmentSystem.Migrations
                     b.Navigation("Courses");
 
                     b.Navigation("Teachers");
+                });
+
+            modelBuilder.Entity("SchoolManagmentSystem.Models.Students", b =>
+                {
+                    b.Navigation("Profile");
                 });
 #pragma warning restore 612, 618
         }
