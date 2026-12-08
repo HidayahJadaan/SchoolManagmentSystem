@@ -21,6 +21,9 @@ namespace SchoolManagmentSystem.Models
 
         public StudentProfile? Profile { get; set; }
 
+        //==============Add
+        public List<Enrollment> Enrollments { get; set; } = new List<Enrollment>();
+
 
 
     }
