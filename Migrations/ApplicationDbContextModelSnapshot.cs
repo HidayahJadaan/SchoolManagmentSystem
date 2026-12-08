@@ -50,14 +50,28 @@ namespace SchoolManagmentSystem.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int?>("DepartmentsId")
+                    b.Property<int>("ClassroomId")
                         .HasColumnType("int");
+
+                    b.Property<int>("DepartmentId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TeacherId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("DepartmentsId");
+                    b.HasIndex("ClassroomId");
 
-                    b.ToTable("Course");
+                    b.HasIndex("DepartmentId");
+
+                    b.HasIndex("TeacherId");
+
+                    b.ToTable("Courses");
                 });
 
             modelBuilder.Entity("SchoolManagmentSystem.Models.Departments", b =>
@@ -76,6 +90,24 @@ namespace SchoolManagmentSystem.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Departments");
+                });
+
+            modelBuilder.Entity("SchoolManagmentSystem.Models.Enrollment", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("CourseId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CourseId");
+
+                    b.ToTable("Enrollment");
                 });
 
             modelBuilder.Entity("SchoolManagmentSystem.Models.StudentProfile", b =>
@@ -202,9 +234,36 @@ namespace SchoolManagmentSystem.Migrations
 
             modelBuilder.Entity("SchoolManagmentSystem.Models.Course", b =>
                 {
-                    b.HasOne("SchoolManagmentSystem.Models.Departments", null)
+                    b.HasOne("SchoolManagmentSystem.Models.Classroom", "Classroom")
+                        .WithMany()
+                        .HasForeignKey("ClassroomId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("SchoolManagmentSystem.Models.Departments", "Department")
                         .WithMany("Courses")
-                        .HasForeignKey("DepartmentsId");
+                        .HasForeignKey("DepartmentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("SchoolManagmentSystem.Models.Teacher", "Teacher")
+                        .WithMany()
+                        .HasForeignKey("TeacherId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Classroom");
+
+                    b.Navigation("Department");
+
+                    b.Navigation("Teacher");
+                });
+
+            modelBuilder.Entity("SchoolManagmentSystem.Models.Enrollment", b =>
+                {
+                    b.HasOne("SchoolManagmentSystem.Models.Course", null)
+                        .WithMany("Enrollments")
+                        .HasForeignKey("CourseId");
                 });
 
             modelBuilder.Entity("SchoolManagmentSystem.Models.StudentProfile", b =>
@@ -227,6 +286,11 @@ namespace SchoolManagmentSystem.Migrations
                         .IsRequired();
 
                     b.Navigation("Department");
+                });
+
+            modelBuilder.Entity("SchoolManagmentSystem.Models.Course", b =>
+                {
+                    b.Navigation("Enrollments");
                 });
 
             modelBuilder.Entity("SchoolManagmentSystem.Models.Departments", b =>

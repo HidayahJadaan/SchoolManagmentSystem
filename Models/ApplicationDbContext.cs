@@ -19,6 +19,7 @@ namespace SchoolManagmentSystem.Models
 
         public DbSet<Classroom> Clsrooms { get; set; }
 
+        public DbSet<Course> Courses { get; set; }
 
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -27,6 +28,13 @@ namespace SchoolManagmentSystem.Models
                 .HasOne(s => s.Profile)
                 .WithOne(p => p.Student)
                 .HasForeignKey<StudentProfile>(p => p.StudentId);
+
+            modelBuilder.Entity<Course>()
+             .HasOne(c => c.Teacher)
+             .WithMany()
+             .HasForeignKey(c => c.TeacherId)
+             .OnDelete(DeleteBehavior.Restrict);
+
 
         }
 
