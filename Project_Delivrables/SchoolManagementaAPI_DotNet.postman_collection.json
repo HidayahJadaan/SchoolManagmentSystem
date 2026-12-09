@@ -1,0 +1,1757 @@
+{
+  "info": {
+    "_postman_id": "ce75b1cf-b90b-4507-a18b-3914aa4711bd",
+    "name": "SchoolManagementaAPI_DotNet",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "31787015"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login User",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"userName\":\"Admin\",\r\n    \"Password\":\"123456789\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://localhost:7038/api/auth/login",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "7038",
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Register New User",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"userName\":\"Admin\",\r\n    \"Password\":\"123456789\",\r\n    \"Role\":\"Admin\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://localhost:7038/api/auth/Register",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "7038",
+              "path": [
+                "api",
+                "auth",
+                "Register"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Students",
+      "item": [
+        {
+          "name": "Delete Student",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "https://localhost:7038/api/students/DeleteStudent/8",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "7038",
+              "path": [
+                "api",
+                "students",
+                "DeleteStudent",
+                "8"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add New Student",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"studentName\":\"Heba\",\r\n    \"Class\":\"Full Stack Batch 1\",\r\n    \"Age\":\"36\",\r\n    \"City\":\"Amman\",\r\n    \"Email\":\"heba@test.com\",\r\n    \"FatherName\":\"sdsd\",\r\n    \"MotherName\":\"xyz\",\r\n    \"DOB\":\"2000-12-22\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://localhost:7038/api/students/AddStudent",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "7038",
+              "path": [
+                "api",
+                "students",
+                "AddStudent"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Students",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://localhost:7038/api/Students?page=1&pageSize=5",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "7038",
+              "path": [
+                "api",
+                "Students"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "Sara",
+                  "disabled": true
+                },
+                {
+                  "key": "city",
+                  "value": "Amman",
+                  "disabled": true
+                },
+                {
+                  "key": "sortBy",
+                  "value": "name",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "pageSize",
+                  "value": "5"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Student",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"id\":\"3\",\r\n    \"studentName\":\"Fatima\",\r\n    \"Class\":\"Full Stack Batch 1\",\r\n    \"Age\":\"22\",\r\n    \"City\":\"Amman\",\r\n    \"Email\":\"fatima@test.com\",\r\n    \"FatherName\":\"sultan\",\r\n    \"MotherName\":\"xyz\",\r\n    \"DOB\":\"2000-01-02\",\r\n    \"Phone\":\"0746236578\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://localhost:7038/api/students/UpdateStudent",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "7038",
+              "path": [
+                "api",
+                "students",
+                "UpdateStudent"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Student By Id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://localhost:7038/api/students/GetStudentById/2",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "7038",
+              "path": [
+                "api",
+                "students",
+                "GetStudentById",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Departments",
+      "item": [
+        {
+          "name": "Delete Department",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{bearer_token_0j3y}}"
+              }
+            ],
+            "url": {
+              "raw": "https://localhost:7038/api/Departments/DeleteDepartment/1",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "7038",
+              "path": [
+                "api",
+                "Departments",
+                "DeleteDepartment",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Department",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{bearer_token_0j3y}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n\"id\":\"1\",\r\n    \"name\":\"Department One\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://localhost:7038/api/Departments/UpdateDepartment",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "7038",
+              "path": [
+                "api",
+                "Departments",
+                "UpdateDepartment"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add Department",
+          "request": {
+            "auth": {
+              "type": "bearer"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{bearer_token_0j3y}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\":\"Department 2\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://localhost:7038/api/Departments/AddDepartment",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "7038",
+              "path": [
+                "api",
+                "Departments",
+                "AddDepartment"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Departments",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://localhost:7038/api/Departments?page=1&pageSize=5",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "7038",
+              "path": [
+                "api",
+                "Departments"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "pageSize",
+                  "value": "5"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Department By Id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://localhost:7038/api/Departments/GetDepartmentById/1",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "7038",
+              "path": [
+                "api",
+                "Departments",
+                "GetDepartmentById",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Teachers",
+      "item": [
+        {
+          "name": "Delete Teacher",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{bearer_token_0j3y}}"
+              }
+            ],
+            "url": {
+              "raw": "https://localhost:7038/api/Teachers/DeleteTeacher/3",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "7038",
+              "path": [
+                "api",
+                "Teachers",
+                "DeleteTeacher",
+                "3"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Teacher",
+          "request": {
+            "auth": {
+              "type": "bearer"
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{bearer_token_0j3y}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"id\":\"3\",\r\n    \"name\":\"OdaiAfterUpdate\",\r\n    \"departmentId\":\"2\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://localhost:7038/api/Teachers/UpdateTeacher/3",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "7038",
+              "path": [
+                "api",
+                "Teachers",
+                "UpdateTeacher",
+                "3"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Teachers",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://localhost:7038/api/Teachers",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "7038",
+              "path": [
+                "api",
+                "Teachers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add Teacher",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{bearer_token_0j3y}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\":\"Odai Frarjeh\",\r\n    \"email\":\"odai@teacher.com\",\r\n    \"DepartmentId\":\"2\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://localhost:7038/api/Teachers/AddTeacher",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "7038",
+              "path": [
+                "api",
+                "Teachers",
+                "AddTeacher"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Classrooms",
+      "item": [
+        {
+          "name": "Delete Classroom",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{bearer_token_10ft}}"
+              }
+            ],
+            "url": {
+              "raw": "https://localhost:7038/api/classrooms/DeleteClassroom/1",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "7038",
+              "path": [
+                "api",
+                "classrooms",
+                "DeleteClassroom",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Classroom",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{bearer_token_10ft}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"id\": 1,\r\n            \"roomNumber\": \"88\",\r\n            \"capacity\": 33\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://localhost:7038/api/classrooms/UpdateClassroom",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "7038",
+              "path": [
+                "api",
+                "classrooms",
+                "UpdateClassroom"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Classroom By Id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{bearer_token_0j3y}}"
+              }
+            ],
+            "url": {
+              "raw": "https://localhost:7038/api/classrooms/GetClassroomById/2",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "7038",
+              "path": [
+                "api",
+                "classrooms",
+                "GetClassroomById",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Classroms",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{bearer_token_10ft}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://localhost:7038/api/Classrooms",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "7038",
+              "path": [
+                "api",
+                "Classrooms"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add Classroom",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Access-Control-Request-Method",
+                "value": "",
+                "disabled": true
+              },
+              {
+                "key": "Authorization",
+                "value": "{{bearer_token_0j3y}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"RoomNumber\":\"7\",\r\n    \"Capacity\":\"43\"\r\n    }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://localhost:7038/api/Classrooms/AddClassroom",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "7038",
+              "path": [
+                "api",
+                "Classrooms",
+                "AddClassroom"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "StudentProfiles",
+      "item": [
+        {
+          "name": "Delete Student Profile",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{bearer_token_0j3y}}"
+              }
+            ],
+            "url": {
+              "raw": "https://localhost:7038/api/StudentProfiles/DeleteStudentProfile/2",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "7038",
+              "path": [
+                "api",
+                "StudentProfiles",
+                "DeleteStudentProfile",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Student Profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{bearer_token_0j3y}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"id\":\"1\",\r\n    \"address\":\"Address -After Update\",\r\n    \"StudentId\":\"9\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://localhost:7038/api/studentProfiles/UpdateStudentProfile",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "7038",
+              "path": [
+                "api",
+                "studentProfiles",
+                "UpdateStudentProfile"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Student Profiles",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{bearer_token_0j3y}}"
+              }
+            ],
+            "url": {
+              "raw": "https://localhost:7038/api/StudentProfiles",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "7038",
+              "path": [
+                "api",
+                "StudentProfiles"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add Student Profile",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{bearer_token_0j3y}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"Address\":\"Amman-Jordan\",\r\n    \"StudentId\":\"10\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://localhost:7038/api/StudentProfiles/AddStudentProfile",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "7038",
+              "path": [
+                "api",
+                "StudentProfiles",
+                "AddStudentProfile"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Student Profile By Id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{bearer_token_0j3y}}"
+              }
+            ],
+            "url": {
+              "raw": "https://localhost:7038/api/StudentProfiles/GetStudentProfileById/1",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "7038",
+              "path": [
+                "api",
+                "StudentProfiles",
+                "GetStudentProfileById",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Courses",
+      "item": [
+        {
+          "name": "Get All Courses",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://localhost:7038/api/courses",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "7038",
+              "path": [
+                "api",
+                "courses"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add Course",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiQWRtaW4iLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJBZG1pbiIsImV4cCI6MTc5NjcyMzY5MCwiaXNzIjoiU2Nob29sQVBJIiwiYXVkIjoiU2Nob29sVXNlcnMifQ.tI_ge-lSCy3BRVQplzB5DsHOhjHQ-ibYzIlzPuuKZc4"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \r\n  \"title\": \"AI\",\r\n  \"departmentId\": 2,\r\n  \"teacherId\": 2,\r\n  \"classroomId\": 2\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://localhost:7038/api/courses/AddCourse",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "7038",
+              "path": [
+                "api",
+                "courses",
+                "AddCourse"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Course By Id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://localhost:7038/api/courses/GetCourseById/1",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "7038",
+              "path": [
+                "api",
+                "courses",
+                "GetCourseById",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Course",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiQWRtaW4iLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJBZG1pbiIsImV4cCI6MTc5NjcyMzY5MCwiaXNzIjoiU2Nob29sQVBJIiwiYXVkIjoiU2Nob29sVXNlcnMifQ.tI_ge-lSCy3BRVQplzB5DsHOhjHQ-ibYzIlzPuuKZc4"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n\r\n\"id\":1,\r\n      \"title\": \"AI\",\r\n    \"departmentId\": 2,\r\n    \"teacherId\": 4,\r\n    \"classroomId\": 2\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://localhost:7038/api/courses/UpdateCourse",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "7038",
+              "path": [
+                "api",
+                "courses",
+                "UpdateCourse"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Course",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiQWRtaW4iLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJBZG1pbiIsImV4cCI6MTc5NjcyMzY5MCwiaXNzIjoiU2Nob29sQVBJIiwiYXVkIjoiU2Nob29sVXNlcnMifQ.tI_ge-lSCy3BRVQplzB5DsHOhjHQ-ibYzIlzPuuKZc4"
+              }
+            ],
+            "url": {
+              "raw": "https://localhost:7038/api/courses/DeleteCourse/1",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "7038",
+              "path": [
+                "api",
+                "courses",
+                "DeleteCourse",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Emrollments",
+      "item": [
+        {
+          "name": "Get All Enrollments",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiQWRtaW4iLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJBZG1pbiIsImV4cCI6MTc5NjcyMzY5MCwiaXNzIjoiU2Nob29sQVBJIiwiYXVkIjoiU2Nob29sVXNlcnMifQ.tI_ge-lSCy3BRVQplzB5DsHOhjHQ-ibYzIlzPuuKZc4"
+              }
+            ],
+            "url": {
+              "raw": "https://localhost:7038/api/enrollments",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "7038",
+              "path": [
+                "api",
+                "enrollments"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add Enrollment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiQWRtaW4iLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJBZG1pbiIsImV4cCI6MTc5NjcyMzY5MCwiaXNzIjoiU2Nob29sQVBJIiwiYXVkIjoiU2Nob29sVXNlcnMifQ.tI_ge-lSCy3BRVQplzB5DsHOhjHQ-ibYzIlzPuuKZc4"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"studentId\": 9,\r\n  \"courseId\": 2\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://localhost:7038/api/enrollments/AddEnrollment",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "7038",
+              "path": [
+                "api",
+                "enrollments",
+                "AddEnrollment"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Enrollment",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiQWRtaW4iLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJBZG1pbiIsImV4cCI6MTc5NjcyMzY5MCwiaXNzIjoiU2Nob29sQVBJIiwiYXVkIjoiU2Nob29sVXNlcnMifQ.tI_ge-lSCy3BRVQplzB5DsHOhjHQ-ibYzIlzPuuKZc4"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"studentId\": 10,\r\n  \"courseId\": 2,\r\n  \"id\": 1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://localhost:7038/api/enrollments/updateEnrollment",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "7038",
+              "path": [
+                "api",
+                "enrollments",
+                "updateEnrollment"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Enrollment",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{bearer_token_1arn}}"
+              }
+            ],
+            "url": {
+              "raw": "https://localhost:7038/api/enrollments/deleteEnrollment/1",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "7038",
+              "path": [
+                "api",
+                "enrollments",
+                "deleteEnrollment",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Assignements",
+      "item": [
+        {
+          "name": "Get All Assignements",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{bearer_token_02wy}}"
+              }
+            ],
+            "url": {
+              "raw": "https://localhost:7038/api/assignments",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "7038",
+              "path": [
+                "api",
+                "assignments"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add Assignment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Access-Control-Request-Method",
+                "value": "",
+                "disabled": true
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiQWRtaW4iLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJBZG1pbiIsImV4cCI6MTc5NjgzMDM0MSwiaXNzIjoiU2Nob29sQVBJIiwiYXVkIjoiU2Nob29sVXNlcnMifQ.7_Y_8rH3JGCvUUoz74H7_XJ2KUwFPxDD2APlpRofHiA"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"Second Dot Net Project\",\r\n  \"dueDate\": \"2026-12-09\",\r\n  \"courseId\": 2\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://localhost:7038/api/assignments/AddAssignment",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "7038",
+              "path": [
+                "api",
+                "assignments",
+                "AddAssignment"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Assignment By Id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiQWRtaW4iLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJBZG1pbiIsImV4cCI6MTc5NjgzMDM0MSwiaXNzIjoiU2Nob29sQVBJIiwiYXVkIjoiU2Nob29sVXNlcnMifQ.7_Y_8rH3JGCvUUoz74H7_XJ2KUwFPxDD2APlpRofHiA"
+              }
+            ],
+            "url": {
+              "raw": "https://localhost:7038/api/assignments/GetAssignmentById/2",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "7038",
+              "path": [
+                "api",
+                "assignments",
+                "GetAssignmentById",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update Assignment",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiQWRtaW4iLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJBZG1pbiIsImV4cCI6MTc5NjgzMDM0MSwiaXNzIjoiU2Nob29sQVBJIiwiYXVkIjoiU2Nob29sVXNlcnMifQ.7_Y_8rH3JGCvUUoz74H7_XJ2KUwFPxDD2APlpRofHiA"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"Second Assignemetn After Update\",\r\n  \"dueDate\": \"2026-12-12\",\r\n  \"courseId\": 2,\r\n  \"id\": 2\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://localhost:7038/api/assignments/updateAssignment",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "7038",
+              "path": [
+                "api",
+                "assignments",
+                "updateAssignment"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Assignment",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiQWRtaW4iLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJBZG1pbiIsImV4cCI6MTc5NjgzMDM0MSwiaXNzIjoiU2Nob29sQVBJIiwiYXVkIjoiU2Nob29sVXNlcnMifQ.7_Y_8rH3JGCvUUoz74H7_XJ2KUwFPxDD2APlpRofHiA"
+              }
+            ],
+            "url": {
+              "raw": "https://localhost:7038/api/assignments/deleteAssignment/2",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "7038",
+              "path": [
+                "api",
+                "assignments",
+                "deleteAssignment",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Grades",
+      "item": [
+        {
+          "name": "Get All Grades",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiQWRtaW4iLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJBZG1pbiIsImV4cCI6MTc5NjgzOTE4MiwiaXNzIjoiU2Nob29sQVBJIiwiYXVkIjoiU2Nob29sVXNlcnMifQ.fL7fSuJ2br-2ofYA3U4iDPdsLWzM3F6uxlBq4ByEAPA"
+              }
+            ],
+            "url": {
+              "raw": "https://localhost:7038/api/grades",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "7038",
+              "path": [
+                "api",
+                "grades"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add Grade",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{bearer_token_17ae}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"studentId\": 10,\r\n  \"assignmentId\": 1,\r\n  \"score\": 10\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://localhost:7038/api/grades/AddGrade",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "7038",
+              "path": [
+                "api",
+                "grades",
+                "AddGrade"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Grade By Id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiQWRtaW4iLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJBZG1pbiIsImV4cCI6MTc5NjgzOTE4MiwiaXNzIjoiU2Nob29sQVBJIiwiYXVkIjoiU2Nob29sVXNlcnMifQ.fL7fSuJ2br-2ofYA3U4iDPdsLWzM3F6uxlBq4ByEAPA"
+              }
+            ],
+            "url": {
+              "raw": "https://localhost:7038/api/grades/getgradebyid/1",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "7038",
+              "path": [
+                "api",
+                "grades",
+                "getgradebyid",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Grades",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiQWRtaW4iLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJBZG1pbiIsImV4cCI6MTc5NjgzOTE4MiwiaXNzIjoiU2Nob29sQVBJIiwiYXVkIjoiU2Nob29sVXNlcnMifQ.fL7fSuJ2br-2ofYA3U4iDPdsLWzM3F6uxlBq4ByEAPA"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"studentId\": 9,\r\n  \"assignmentId\": 1,\r\n  \"score\": 12,\r\n  \"id\": 1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://localhost:7038/api/grades/updategrade",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "7038",
+              "path": [
+                "api",
+                "grades",
+                "updategrade"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Grade",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiQWRtaW4iLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJBZG1pbiIsImV4cCI6MTc5NjgzOTE4MiwiaXNzIjoiU2Nob29sQVBJIiwiYXVkIjoiU2Nob29sVXNlcnMifQ.fL7fSuJ2br-2ofYA3U4iDPdsLWzM3F6uxlBq4ByEAPA"
+              }
+            ],
+            "url": {
+              "raw": "https://localhost:7038/api/grades/deletegrade/1",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "7038",
+              "path": [
+                "api",
+                "grades",
+                "deletegrade",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Attendances",
+      "item": [
+        {
+          "name": "Get All Attendances",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiQWRtaW4iLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJBZG1pbiIsImV4cCI6MTc5NjgzOTE4MiwiaXNzIjoiU2Nob29sQVBJIiwiYXVkIjoiU2Nob29sVXNlcnMifQ.fL7fSuJ2br-2ofYA3U4iDPdsLWzM3F6uxlBq4ByEAPA"
+              }
+            ],
+            "url": {
+              "raw": "https://localhost:7038/api/Attendances",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "7038",
+              "path": [
+                "api",
+                "Attendances"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add Attendance",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiQWRtaW4iLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJBZG1pbiIsImV4cCI6MTc5NjgzOTE4MiwiaXNzIjoiU2Nob29sQVBJIiwiYXVkIjoiU2Nob29sVXNlcnMifQ.fL7fSuJ2br-2ofYA3U4iDPdsLWzM3F6uxlBq4ByEAPA"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"studentId\": 9,\r\n  \"courseId\": 2,\r\n  \"date\": \"2026-12-09\",\r\n  \"isPresent\": true\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://localhost:7038/api/Attendances/AddAttendance",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "7038",
+              "path": [
+                "api",
+                "Attendances",
+                "AddAttendance"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Attendance By Id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiQWRtaW4iLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJBZG1pbiIsImV4cCI6MTc5NjgzOTE4MiwiaXNzIjoiU2Nob29sQVBJIiwiYXVkIjoiU2Nob29sVXNlcnMifQ.fL7fSuJ2br-2ofYA3U4iDPdsLWzM3F6uxlBq4ByEAPA"
+              }
+            ],
+            "url": {
+              "raw": "https://localhost:7038/api/Attendances/getattendanceById/1",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "7038",
+              "path": [
+                "api",
+                "Attendances",
+                "getattendanceById",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Attendance",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiQWRtaW4iLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJBZG1pbiIsImV4cCI6MTc5NjgzOTE4MiwiaXNzIjoiU2Nob29sQVBJIiwiYXVkIjoiU2Nob29sVXNlcnMifQ.fL7fSuJ2br-2ofYA3U4iDPdsLWzM3F6uxlBq4ByEAPA"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"studentId\": 10,\r\n  \"courseId\": 2,\r\n  \"date\": \"2026-12-09\",\r\n  \"isPresent\": true,\r\n  \"id\": 1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://localhost:7038/api/Attendances/UpdateAttendance",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "7038",
+              "path": [
+                "api",
+                "Attendances",
+                "UpdateAttendance"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Attendance",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiQWRtaW4iLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJBZG1pbiIsImV4cCI6MTc5NjgzOTE4MiwiaXNzIjoiU2Nob29sQVBJIiwiYXVkIjoiU2Nob29sVXNlcnMifQ.fL7fSuJ2br-2ofYA3U4iDPdsLWzM3F6uxlBq4ByEAPA"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://localhost:7038/api/Attendances/deleteAttendance/1",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "7038",
+              "path": [
+                "api",
+                "Attendances",
+                "deleteAttendance",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Exams",
+      "item": [
+        {
+          "name": "Get All Exams",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiQWRtaW4iLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJBZG1pbiIsImV4cCI6MTc5NjgzOTE4MiwiaXNzIjoiU2Nob29sQVBJIiwiYXVkIjoiU2Nob29sVXNlcnMifQ.fL7fSuJ2br-2ofYA3U4iDPdsLWzM3F6uxlBq4ByEAPA"
+              }
+            ],
+            "url": {
+              "raw": "https://localhost:7038/api/exams",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "7038",
+              "path": [
+                "api",
+                "exams"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add Exam",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{bearer_token_17ae}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"test Exam\",\r\n  \"examDate\": \"2026-12-09\",\r\n  \"totalMarks\": 120,\r\n  \"courseId\": 2\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://localhost:7038/api/exams/AddExam",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "7038",
+              "path": [
+                "api",
+                "exams",
+                "AddExam"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Exam By Id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiQWRtaW4iLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJBZG1pbiIsImV4cCI6MTc5NjgzOTE4MiwiaXNzIjoiU2Nob29sQVBJIiwiYXVkIjoiU2Nob29sVXNlcnMifQ.fL7fSuJ2br-2ofYA3U4iDPdsLWzM3F6uxlBq4ByEAPA"
+              }
+            ],
+            "url": {
+              "raw": "https://localhost:7038/api/exams/getExamById/1",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "7038",
+              "path": [
+                "api",
+                "exams",
+                "getExamById",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Exam",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiQWRtaW4iLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJBZG1pbiIsImV4cCI6MTc5NjgzOTE4MiwiaXNzIjoiU2Nob29sQVBJIiwiYXVkIjoiU2Nob29sVXNlcnMifQ.fL7fSuJ2br-2ofYA3U4iDPdsLWzM3F6uxlBq4ByEAPA"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"Exam 1 After Update\",\r\n  \"examDate\": \"2026-12-09\",\r\n  \"totalMarks\": 143,\r\n  \"courseId\": 2,\r\n  \"id\": 1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://localhost:7038/api/exams/updateExam",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "7038",
+              "path": [
+                "api",
+                "exams",
+                "updateExam"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Exam",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiQWRtaW4iLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJBZG1pbiIsImV4cCI6MTc5NjgzOTE4MiwiaXNzIjoiU2Nob29sQVBJIiwiYXVkIjoiU2Nob29sVXNlcnMifQ.fL7fSuJ2br-2ofYA3U4iDPdsLWzM3F6uxlBq4ByEAPA"
+              }
+            ],
+            "url": {
+              "raw": "https://localhost:7038/api/exams/DeleteExam/3",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "7038",
+              "path": [
+                "api",
+                "exams",
+                "DeleteExam",
+                "3"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "bearer_token_0j3y",
+      "secret": true
+    },
+    {
+      "key": "bearer_token_10ft",
+      "secret": true
+    },
+    {
+      "key": "bearer_token_1arn",
+      "secret": true
+    },
+    {
+      "key": "bearer_token_02wy",
+      "secret": true
+    },
+    {
+      "key": "bearer_token_17ae",
+      "secret": true
+    }
+  ]
+}
