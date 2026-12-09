@@ -23,6 +23,7 @@ namespace SchoolManagmentSystem.Models
 
         public DbSet<Enrollment> Enrollments { get; set; }
 
+        public DbSet<Assignment> Assignments { get; set; }   
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
