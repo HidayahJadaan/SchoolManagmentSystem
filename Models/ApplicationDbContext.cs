@@ -27,7 +27,7 @@ namespace SchoolManagmentSystem.Models
 
         public DbSet<Grade> Grades { get; set; }
         public DbSet<Attendence> attendences { get; set; }
-
+        public DbSet<Exam> Exams { get; set; }
 
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)

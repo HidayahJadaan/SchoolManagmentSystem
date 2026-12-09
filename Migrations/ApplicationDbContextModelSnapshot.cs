@@ -172,6 +172,34 @@ namespace SchoolManagmentSystem.Migrations
                     b.ToTable("Enrollments");
                 });
 
+            modelBuilder.Entity("SchoolManagmentSystem.Models.Exam", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CourseId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("ExamDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal>("TotalMarks")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CourseId");
+
+                    b.ToTable("Exams");
+                });
+
             modelBuilder.Entity("SchoolManagmentSystem.Models.Grade", b =>
                 {
                     b.Property<int>("Id")
@@ -394,6 +422,17 @@ namespace SchoolManagmentSystem.Migrations
                     b.Navigation("Courses");
 
                     b.Navigation("Students");
+                });
+
+            modelBuilder.Entity("SchoolManagmentSystem.Models.Exam", b =>
+                {
+                    b.HasOne("SchoolManagmentSystem.Models.Course", "Course")
+                        .WithMany()
+                        .HasForeignKey("CourseId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Course");
                 });
 
             modelBuilder.Entity("SchoolManagmentSystem.Models.Grade", b =>
