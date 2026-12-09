@@ -45,6 +45,22 @@ namespace SchoolManagmentSystem.Migrations
                     b.HasIndex("CourseId");
 
                     b.ToTable("Assignments");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CourseId = 1,
+                            DueDate = new DateTime(2026, 12, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Title = "Build School Web API"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CourseId = 2,
+                            DueDate = new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Title = "Sheet 1"
+                        });
                 });
 
             modelBuilder.Entity("SchoolManagmentSystem.Models.Attendence", b =>
@@ -74,6 +90,24 @@ namespace SchoolManagmentSystem.Migrations
                     b.HasIndex("StudentId");
 
                     b.ToTable("attendences");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CourseId = 1,
+                            Date = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsPresent = true,
+                            StudentId = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CourseId = 1,
+                            Date = new DateTime(2026, 12, 11, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsPresent = false,
+                            StudentId = 2
+                        });
                 });
 
             modelBuilder.Entity("SchoolManagmentSystem.Models.Classroom", b =>
@@ -94,6 +128,20 @@ namespace SchoolManagmentSystem.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Clsrooms");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Capacity = 25,
+                            RoomNumber = "Room-101"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Capacity = 35,
+                            RoomNumber = "Room-202"
+                        });
                 });
 
             modelBuilder.Entity("SchoolManagmentSystem.Models.Course", b =>
@@ -126,6 +174,24 @@ namespace SchoolManagmentSystem.Migrations
                     b.HasIndex("TeacherId");
 
                     b.ToTable("Courses");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            ClassroomId = 1,
+                            DepartmentId = 1,
+                            TeacherId = 1,
+                            Title = ".NET 10 Web API"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            ClassroomId = 2,
+                            DepartmentId = 2,
+                            TeacherId = 2,
+                            Title = "Calculus I"
+                        });
                 });
 
             modelBuilder.Entity("SchoolManagmentSystem.Models.Departments", b =>
@@ -144,6 +210,18 @@ namespace SchoolManagmentSystem.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Departments");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "Computer Engineering"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Computer Science"
+                        });
                 });
 
             modelBuilder.Entity("SchoolManagmentSystem.Models.Enrollment", b =>
@@ -170,6 +248,29 @@ namespace SchoolManagmentSystem.Migrations
                     b.HasIndex("StudentId");
 
                     b.ToTable("Enrollments");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CourseId = 1,
+                            EnrolledDate = new DateTime(2026, 6, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            StudentId = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CourseId = 2,
+                            EnrolledDate = new DateTime(2026, 8, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            StudentId = 1
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CourseId = 1,
+                            EnrolledDate = new DateTime(2026, 9, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            StudentId = 2
+                        });
                 });
 
             modelBuilder.Entity("SchoolManagmentSystem.Models.Exam", b =>
@@ -198,6 +299,24 @@ namespace SchoolManagmentSystem.Migrations
                     b.HasIndex("CourseId");
 
                     b.ToTable("Exams");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CourseId = 1,
+                            ExamDate = new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Title = "First Months Exam - Web API",
+                            TotalMarks = 50m
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CourseId = 2,
+                            ExamDate = new DateTime(2027, 1, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Title = "Final Exam - Calculus",
+                            TotalMarks = 100m
+                        });
                 });
 
             modelBuilder.Entity("SchoolManagmentSystem.Models.Grade", b =>
@@ -224,6 +343,22 @@ namespace SchoolManagmentSystem.Migrations
                     b.HasIndex("StudentId");
 
                     b.ToTable("Grades");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            AssignmentId = 1,
+                            Score = 98.5m,
+                            StudentId = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            AssignmentId = 1,
+                            Score = 89.0m,
+                            StudentId = 2
+                        });
                 });
 
             modelBuilder.Entity("SchoolManagmentSystem.Models.StudentProfile", b =>
@@ -247,6 +382,20 @@ namespace SchoolManagmentSystem.Migrations
                         .IsUnique();
 
                     b.ToTable("StudentProfiles");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Address = "Amman - Khalda",
+                            StudentId = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Address = "Irbid - University St",
+                            StudentId = 2
+                        });
                 });
 
             modelBuilder.Entity("SchoolManagmentSystem.Models.Students", b =>
@@ -289,6 +438,34 @@ namespace SchoolManagmentSystem.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Students");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Age = "26",
+                            City = "Amman",
+                            Class = "Full Stack Web Development",
+                            DOB = new DateTime(2000, 9, 4, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "hedaia@school.com",
+                            FatherName = "Khalil",
+                            MotherName = "Jameela",
+                            Phone = "0797677693",
+                            StudentName = "Hedaia Khalil"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Age = "16",
+                            City = "Irbid",
+                            Class = "10th Grade",
+                            DOB = new DateTime(2010, 8, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "omar@school.com",
+                            FatherName = "Zaid Mahmoud",
+                            MotherName = "Noor Sami",
+                            Phone = "0792222222",
+                            StudentName = "Omar Zaid"
+                        });
                 });
 
             modelBuilder.Entity("SchoolManagmentSystem.Models.Teacher", b =>
@@ -315,6 +492,22 @@ namespace SchoolManagmentSystem.Migrations
                     b.HasIndex("DepartmentId");
 
                     b.ToTable("Teachers");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            DepartmentId = 1,
+                            Email = "oday@school.com",
+                            Name = "Oday Fararjeh"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            DepartmentId = 2,
+                            Email = "emad@school.com",
+                            Name = "Emad Atieh"
+                        });
                 });
 
             modelBuilder.Entity("SchoolManagmentSystem.Models.User", b =>
@@ -440,7 +633,7 @@ namespace SchoolManagmentSystem.Migrations
                     b.HasOne("SchoolManagmentSystem.Models.Assignment", "Assignment")
                         .WithMany()
                         .HasForeignKey("AssignmentId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("SchoolManagmentSystem.Models.Students", "Student")
